@@ -1,0 +1,100 @@
+{
+  "model_name": "logifast-delivery-time-estimator",
+  "model_version": "2.0.0",
+  "trained_at": "2026-12-11T20:48:55+00:00",
+  "framework": "scikit-learn",
+  "framework_version": "1.10.0",
+  "algorithm": "HistGradientBoostingRegressor",
+  "target": "delivery_minutes",
+  "target_unit": "minutes",
+  "target_description": "tempo dal ritiro alla consegna finale, in minuti",
+  "api_input_fields": [
+    "pickup_location",
+    "delivery_location",
+    "pickup_datetime",
+    "weight",
+    "service_type"
+  ],
+  "model_input_columns": [
+    "pickup_location",
+    "delivery_location",
+    "service_type",
+    "weight",
+    "pickup_hour",
+    "pickup_dayofweek"
+  ],
+  "feature_derivation": {
+    "pickup_hour": "ora (0-23) estratta da pickup_datetime",
+    "pickup_dayofweek": "giorno della settimana (0=lunedi, 6=domenica) estratto da pickup_datetime"
+  },
+  "allowed_values": {
+    "pickup_location": [
+      "Ancona",
+      "Bari",
+      "Bologna",
+      "Cagliari",
+      "Catania",
+      "Firenze",
+      "Genova",
+      "Lecce",
+      "Milano",
+      "Napoli",
+      "Palermo",
+      "Perugia",
+      "Pescara",
+      "Reggio Calabria",
+      "Roma",
+      "Salerno",
+      "Sassari",
+      "Torino",
+      "Trapani",
+      "Verona"
+    ],
+    "delivery_location": [
+      "Ancona",
+      "Bari",
+      "Bologna",
+      "Cagliari",
+      "Catania",
+      "Firenze",
+      "Genova",
+      "Lecce",
+      "Milano",
+      "Napoli",
+      "Palermo",
+      "Perugia",
+      "Pescara",
+      "Reggio Calabria",
+      "Roma",
+      "Salerno",
+      "Sassari",
+      "Torino",
+      "Trapani",
+      "Verona"
+    ],
+    "service_type": [
+      "Express",
+      "Premium"
+    ]
+  },
+  "weight_range_kg": [
+    0.2,
+    479.73
+  ],
+  "metrics_test": {
+    "mae_minuti": 115.9,
+    "rmse_minuti": 164.41,
+    "mape_percento": 12.15,
+    "r2": 0.9175
+  },
+  "training_rows": 9000,
+  "test_rows": 3000,
+  "data_version": "2026-12-11",
+  "random_state": 20261211,
+  "training_script": "train_delivery_model.py",
+  "dataset_sha256": {
+    "delivery_train.csv": "6e1da1c33513689c5326c83829c134a3a7728b299001726a188d90be035be8b3",
+    "delivery_test.csv": "74556064ecc1ddbe01e3af9b849f83922e7bd4a45bcd980d6deaf00933f47425"
+  },
+  "prediction_interval_hint": "un intervallo al 95% si puo' approssimare con stima +/- 1.96 * rmse_minuti"
+}
